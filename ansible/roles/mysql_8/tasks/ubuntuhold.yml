@@ -1,0 +1,26 @@
+---
+- name: Install required packages
+  apt:
+    name: ["mysql-server", "python3-pymysql"]
+    state: present
+    update_cache: yes
+    lock_timeout: 300   # waits if another process holds the apt lock
+
+- name: Start and enable MySQL
+  service:
+    name: mysql
+    state: started
+    enabled: yes
+
+- name: Set MySQL root password
+  community.mysql.mysql_user:
+    name: root
+    host: localhost
+    plugin: caching_sha2_password
+    plugin_auth_string: "{{ mysql_root_password }}"
+    login_unix_socket: /var/run/mysqld/mysqld.sock
+    check_implicit_admin: true
+    login_user: root                              # used on reruns
+    login_password: "{{ mysql_root_password }}"
+    state: present
+  no_log: true   # keeps the password out of the Morpheus logs
