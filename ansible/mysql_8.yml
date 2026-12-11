@@ -5,7 +5,7 @@
     mysql_root_password: "{{ lookup('cypher', 'secret=secret/mysql_root') }}"
   tasks:
     - name: Include Ubuntu tasks
-      include_tasks: roles/mysql_8/tasks/ubuntu.yml
+      include_tasks: roles/mysql_8/tasks/ubuntuhold.yml
       when: ansible_distribution == 'Ubuntu' and ansible_distribution_version is version('24.04', '==')
 
     - name: Include CentOS tasks
